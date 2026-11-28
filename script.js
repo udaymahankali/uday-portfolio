@@ -53,6 +53,12 @@ const certificates = [
     date: "Nov 17, 2026",
     file: "assets/certificates/microsoft-introduction-to-github-copilot.pdf",
   },
+  {
+    name: "GenAI Powered Data Analytics Job Simulation",
+    organization: "Tata Group – Forage",
+    date: "Nov 18, 2026",
+    file: "assets/certificates/tata-forage.pdf",
+  },
 ];
 
 const certificateGrid = document.getElementById("certgrid");
@@ -89,3 +95,53 @@ menuButton.addEventListener("click", () => {
 navigation.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", closeMobileMenu);
 });
+
+
+// Active Navigation - ScrollSpy
+
+(() => {
+  const navLinks = document.querySelectorAll('#nav a[href^="#"]');
+  const header = document.querySelector("header");
+
+  function updateActiveSection() {
+    let current = "";
+    const offset = (header?.offsetHeight || 80) + 40;
+
+    navLinks.forEach(link => {
+      const section = document.querySelector(
+        link.getAttribute("href")
+      );
+
+      if (section && section.getBoundingClientRect().top <= offset) {
+        current = section.id;
+      }
+    });
+
+    if (
+      window.scrollY > 0 &&
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 5
+    ) {
+      current = "contact";
+    }
+
+    navLinks.forEach(link => {
+      const isActive =
+        link.getAttribute("href") === "#" + current;
+
+      link.classList.toggle("active", isActive);
+
+      if (isActive) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  window.addEventListener("scroll", updateActiveSection);
+  window.addEventListener("resize", updateActiveSection);
+  window.addEventListener("load", updateActiveSection);
+
+  updateActiveSection();
+})();
